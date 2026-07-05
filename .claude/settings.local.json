@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -la ~/.claude/ 2>/dev/null | head -30)",
+      "Bash(rm -rf ~/.claude/skills/ui-ux-pro-max-skill)",
+      "Bash(npx --yes ui-ux-pro-max-cli init --ai claude --global)"
+    ]
+  }
+}
