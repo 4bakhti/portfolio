@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bakhtier Abdullaev — Portfolio
 
-## Getting Started
+A personal portfolio built to feel like a premium software product: dark, minimal, typography-first, with a terminal boot intro that dissolves into the homepage.
 
-First, run the development server:
+**Stack:** Next.js (App Router) · TypeScript · TailwindCSS v4 · shadcn/ui · Framer Motion
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Editing content — one file
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Everything on the site (hero, journey timeline, project case studies, skills, articles, the Now page, contact links) lives in **`lib/data.ts`**. Edit that file; no component changes needed.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Things to fill in before publishing:
 
-## Learn More
+- [ ] `site.github` / `site.linkedin` — replace with your real profile URLs
+- [ ] Drop your resume at `public/resume.pdf` (the Resume buttons link to `/resume.pdf`)
+- [ ] `articles[].url` — currently `#` placeholders; point them at real posts
+- [ ] `projects[].github` — point each project at its actual repository
+- [ ] `metadataBase` in `app/layout.tsx` — set your real domain
+- [ ] Review the journey copy — it was drafted from a short bio, make it yours
 
-To learn more about Next.js, take a look at the following resources:
+## Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+app/
+  layout.tsx            # fonts, SEO metadata, dark theme
+  page.tsx              # composes all sections
+  globals.css           # design tokens (near-black bg, blue accent)
+components/
+  intro-gate.tsx        # fullscreen terminal intro (once per session, Esc to skip)
+  site-nav.tsx          # fixed blur nav
+  reveal.tsx            # scroll-reveal + section heading primitives
+  icons.tsx             # GitHub / LinkedIn brand icons
+  sections/             # hero, journey, projects, skills, writing, now, contact
+  ui/
+    pulse-beams.tsx                    # animated beams (contact centerpiece)
+    modern-animated-hero-section.tsx   # ScrambledText + drifting-letters backdrop
+lib/
+  data.ts               # ALL site content
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Design notes
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Dark-only theme; tokens defined in `globals.css` (oklch, blue accent `--primary`)
+- Animations are 150–700ms ease-out, scroll-reveal once — and everything respects `prefers-reduced-motion`
+- The terminal intro shows once per browser session (`sessionStorage`), is skippable with Escape/Enter/click, and the page content is server-rendered underneath it, so SEO is unaffected
