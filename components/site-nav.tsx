@@ -24,16 +24,12 @@ export function SiteNav() {
   }, []);
 
   return (
-    <header
-      className={cn(
-        "fixed top-0 inset-x-0 z-40 transition-colors duration-300",
-        scrolled
-          ? "bg-background/80 backdrop-blur-md border-b border-border"
-          : "bg-transparent border-b border-transparent"
-      )}
-    >
+    <header className="fixed top-0 inset-x-0 z-40 px-4 pt-3">
       <nav
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6"
+        className={cn(
+          "mx-auto flex h-14 max-w-4xl items-center justify-between rounded-full px-5 transition-all duration-300",
+          scrolled ? "glass" : "border border-transparent"
+        )}
         aria-label="Main navigation"
       >
         <Link

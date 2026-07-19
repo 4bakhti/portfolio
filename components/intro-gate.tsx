@@ -139,7 +139,7 @@ function Terminal({ onDone, reduced }: { onDone: () => void; reduced: boolean })
       initial={reduced ? false : { opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: [0.21, 0.47, 0.32, 0.98] }}
-      className="w-full max-w-xl rounded-xl border border-border bg-card/80 backdrop-blur-sm shadow-2xl shadow-black/50 overflow-hidden"
+      className="w-full max-w-xl rounded-2xl glass shadow-2xl shadow-black/50 overflow-hidden"
     >
       <div className="flex items-center gap-2 border-b border-border px-4 py-3">
         <span className="size-3 rounded-full bg-muted-foreground/30" />
