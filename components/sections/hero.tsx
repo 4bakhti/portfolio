@@ -2,15 +2,15 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, FileText } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { ScrambledText } from "@/components/ui/modern-animated-hero-section";
-import { GlowCard, GlowRing } from "@/components/ui/spotlight-card";
+import { GlowCard } from "@/components/ui/spotlight-card";
+import { LiquidButton } from "@/components/ui/liquid-button";
 import { site, scramblePhrases } from "@/lib/data";
-import { cn } from "@/lib/utils";
 
-const heroButton = (variant: "default" | "secondary" | "outline") =>
-  cn(buttonVariants({ variant }), "h-11 px-5 gap-2 text-sm");
+/* Liquid glass pills — the primary CTA keeps the blue accent, the rest
+   read as plain glass. */
+const heroPill = "h-11 rounded-full px-6 gap-2 text-sm";
 
 export function Hero() {
   const reduced = useReducedMotion();
@@ -53,45 +53,42 @@ export function Hero() {
               {site.description}
             </motion.p>
             <motion.div {...fadeUp(0.45)} className="mt-10 flex flex-wrap gap-3">
-              <GlowRing glowColor="green">
-                <a href="#projects" className={heroButton("default")}>
+              <LiquidButton asChild size="lg" className={heroPill}>
+                <a href="#projects">
                   View Projects
                   <ArrowDown className="size-4" aria-hidden="true" />
                 </a>
-              </GlowRing>
-              <GlowRing glowColor="green">
+              </LiquidButton>
+              <LiquidButton asChild size="lg" className={`${heroPill} text-foreground`}>
                 <a
                   href={site.resume}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={heroButton("secondary")}
                 >
                   <FileText className="size-4" aria-hidden="true" />
                   Resume
                 </a>
-              </GlowRing>
-              <GlowRing glowColor="green">
+              </LiquidButton>
+              <LiquidButton asChild size="lg" className={`${heroPill} text-foreground`}>
                 <a
                   href={site.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={heroButton("outline")}
                 >
                   <GithubIcon />
                   GitHub
                 </a>
-              </GlowRing>
-              <GlowRing glowColor="green">
+              </LiquidButton>
+              <LiquidButton asChild size="lg" className={`${heroPill} text-foreground`}>
                 <a
                   href={site.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={heroButton("outline")}
                 >
                   <LinkedinIcon />
                   LinkedIn
                 </a>
-              </GlowRing>
+              </LiquidButton>
             </motion.div>
           </div>
 

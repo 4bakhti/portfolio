@@ -3,7 +3,7 @@
 import { FileText, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { PulseBeams } from "@/components/ui/pulse-beams";
-import { GlowRing } from "@/components/ui/spotlight-card";
+import { LiquidButton } from "@/components/ui/liquid-button";
 import { Reveal, SectionHeading } from "@/components/reveal";
 import { site } from "@/lib/data";
 
@@ -141,8 +141,8 @@ const links = [
 
 export function Contact() {
   return (
-    <section id="contact" className="scroll-mt-16 border-t border-border">
-      <div className="mx-auto max-w-6xl px-6 pt-24 md:pt-32">
+    <section id="contact" className="border-t border-border">
+      <div className="mx-auto max-w-6xl px-6 pt-12 md:pt-16">
         <SectionHeading
           index="06"
           label="Contact"
@@ -159,21 +159,16 @@ export function Contact() {
           accentColor="oklch(0.4 0.01 260)"
           className="h-[420px] md:h-[520px] bg-transparent"
         >
-          <GlowRing glowColor="green" radius={9999}>
-          <a
-            href={`mailto:${site.email}`}
-            className="group relative inline-block rounded-full bg-border p-px text-sm font-semibold leading-6 text-white shadow-2xl shadow-black/40 cursor-pointer no-underline"
+          <LiquidButton
+            asChild
+            className="h-[88px] w-[260px] md:h-[110px] md:w-[300px] rounded-full px-0"
           >
-            <span className="absolute inset-0 overflow-hidden rounded-full">
-              <span className="absolute inset-0 rounded-full bg-[image:radial-gradient(75%_100%_at_50%_0%,rgba(52,211,153,0.4)_0%,rgba(52,211,153,0)_75%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-            </span>
-            <span className="relative z-10 flex h-[88px] w-[260px] md:h-[110px] md:w-[300px] items-center justify-center rounded-full bg-background ring-1 ring-white/10">
+            <a href={`mailto:${site.email}`} className="group no-underline">
               <span className="text-2xl md:text-3xl font-medium bg-clip-text text-transparent bg-gradient-to-r from-neutral-200 via-neutral-400 to-neutral-200 group-hover:from-white group-hover:via-neutral-200 group-hover:to-white transition-colors">
                 Get in touch
               </span>
-            </span>
-          </a>
-          </GlowRing>
+            </a>
+          </LiquidButton>
         </PulseBeams>
       </Reveal>
 

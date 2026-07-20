@@ -24,16 +24,12 @@ export function SiteNav() {
   }, []);
 
   return (
-    <header
-      className={cn(
-        "fixed top-0 inset-x-0 z-40 transition-colors duration-300",
-        scrolled
-          ? "bg-background/80 backdrop-blur-md border-b border-border"
-          : "bg-transparent border-b border-transparent"
-      )}
-    >
+    <header className="fixed top-0 inset-x-0 z-40 px-4 pt-3">
       <nav
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6"
+        className={cn(
+          "mx-auto flex h-14 max-w-4xl items-center justify-between rounded-full px-5 transition-all duration-300",
+          scrolled ? "glass" : "border border-transparent"
+        )}
         aria-label="Main navigation"
       >
         <Link
@@ -42,12 +38,12 @@ export function SiteNav() {
         >
           ba<span className="text-primary">.</span>
         </Link>
-        <ul className="hidden md:flex items-center gap-1">
+        <ul className="hidden md:flex items-center gap-2">
           {links.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
-                className="inline-flex items-center px-3 py-3 text-sm text-muted-foreground hover:text-foreground transition-colors rounded-md"
+                className="inline-flex items-center rounded-full border border-border px-3.5 py-1.5 text-sm text-muted-foreground transition-colors hover:border-foreground/25 hover:bg-white/5 hover:text-foreground"
               >
                 {link.label}
               </a>
@@ -56,7 +52,7 @@ export function SiteNav() {
         </ul>
         <a
           href="#contact"
-          className="md:hidden inline-flex items-center px-3 py-3 text-sm text-muted-foreground hover:text-foreground transition-colors"
+          className="md:hidden inline-flex items-center rounded-full border border-border px-3.5 py-1.5 text-sm text-muted-foreground transition-colors hover:border-foreground/25 hover:bg-white/5 hover:text-foreground"
         >
           Contact
         </a>

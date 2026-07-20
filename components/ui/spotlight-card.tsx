@@ -139,10 +139,12 @@ const GlowCard: React.FC<GlowCardProps> = ({
   const styles: React.CSSProperties = {
     ...glowVars(glowColor, dim),
     ...({
-      "--glow-radius": "12",
+      // matches rounded-xl at --radius: 1rem (1.4rem ≈ 22px)
+      "--glow-radius": "22",
       "--glow-border": "2",
-      "--glow-backdrop": "oklch(0.185 0.005 260 / 0.45)",
-      "--glow-backup-border": "oklch(1 0 0 / 9%)",
+      // liquid glass: translucent white surface over the blurred backdrop
+      "--glow-backdrop": "oklch(1 0 0 / 6%)",
+      "--glow-backup-border": "oklch(1 0 0 / 14%)",
       "--glow-size": "220",
       "--glow-outer": "1",
       "--glow-border-size": "calc(var(--glow-border, 2) * 1px)",
@@ -151,6 +153,9 @@ const GlowCard: React.FC<GlowCardProps> = ({
     backgroundImage: spotlightGradient,
     backgroundColor: "var(--glow-backdrop, transparent)",
     backgroundRepeat: "no-repeat",
+    backdropFilter: "blur(20px) saturate(150%)",
+    WebkitBackdropFilter: "blur(20px) saturate(150%)",
+    boxShadow: "inset 0 1px 0 oklch(1 0 0 / 15%), 0 12px 32px oklch(0 0 0 / 25%)",
     border: "var(--glow-border-size) solid var(--glow-backup-border)",
     position: "relative",
     ...(width !== undefined && { width: typeof width === "number" ? `${width}px` : width }),
@@ -194,7 +199,7 @@ const GlowRing: React.FC<GlowRingProps> = ({
   className = "",
   glowColor = "green",
   dim = false,
-  radius = 10,
+  radius = 16,
 }) => {
   const ringRef = useRef<HTMLSpanElement>(null);
   useGlowTracking(ringRef);

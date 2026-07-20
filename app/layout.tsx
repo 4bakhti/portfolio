@@ -51,11 +51,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
+    // scroll-pt-16 (scroll-padding-top: 4rem) offsets anchor jumps just past
+    // the fixed nav (~68px) — single source of truth for all in-page nav
+    // links, replacing the old per-section scroll-mt-16. The section's own top
+    // padding supplies the remaining breathing room to the heading.
     <html
       lang="en"
-      className={`dark ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`dark ${geistSans.variable} ${geistMono.variable} h-full scroll-pt-16 antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <div aria-hidden="true" className="aurora pointer-events-none fixed inset-0 -z-10" />
+        {children}
+      </body>
     </html>
   );
 }

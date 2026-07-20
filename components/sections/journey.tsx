@@ -15,8 +15,8 @@ export function Journey() {
   const uid = useId();
 
   return (
-    <section id="journey" className="scroll-mt-16 border-t border-border">
-      <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
+    <section id="journey" className="border-t border-border">
+      <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
         <SectionHeading
           index="04"
           label="Journey"
