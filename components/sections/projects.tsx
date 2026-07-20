@@ -46,8 +46,8 @@ export function Projects() {
   }
 
   return (
-    <section id="projects" className="scroll-mt-16">
-      <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
+    <section id="projects">
+      <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
         <SectionHeading
           index="01"
           label="Projects"
@@ -162,18 +162,25 @@ function ProjectCard({ project }: { project: Project }) {
 function ProjectDialogContent({ project }: { project: Project }) {
   return (
     <DialogContent className="max-h-[85dvh] gap-0 overflow-y-auto p-6 sm:max-w-2xl">
-      <div className="relative mb-6 aspect-[16/7] overflow-hidden rounded-lg border border-border bg-card">
-        <Image
-          src={project.image}
-          alt={project.imageAlt}
-          fill
-          sizes="(max-width: 640px) 100vw, 672px"
-          className="object-cover opacity-85"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-popover/70 via-transparent to-transparent"
-        />
+      {/* Block-flow wrapper: DialogContent is display:grid, where a grid track
+          can't size this fill-image box from aspect-ratio alone — the track
+          collapses and the image overlaps the text below. A plain block wrapper
+          restores normal flow so aspect-[16/7] resolves to a real height (the
+          same reason it works in the project card). */}
+      <div>
+        <div className="relative mb-6 aspect-[16/7] overflow-hidden rounded-lg border border-border bg-card">
+          <Image
+            src={project.image}
+            alt={project.imageAlt}
+            fill
+            sizes="(max-width: 640px) 100vw, 672px"
+            className="object-cover opacity-85"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-popover/70 via-transparent to-transparent"
+          />
+        </div>
       </div>
 
       <DialogHeader>

@@ -41,8 +41,8 @@ export function Thoughts() {
   }
 
   return (
-    <section id="thoughts" className="scroll-mt-16 border-t border-border">
-      <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
+    <section id="thoughts" className="border-t border-border">
+      <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
         <SectionHeading
           index="05"
           label="Thoughts"

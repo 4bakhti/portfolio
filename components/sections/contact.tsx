@@ -141,8 +141,8 @@ const links = [
 
 export function Contact() {
   return (
-    <section id="contact" className="scroll-mt-16 border-t border-border">
-      <div className="mx-auto max-w-6xl px-6 pt-24 md:pt-32">
+    <section id="contact" className="border-t border-border">
+      <div className="mx-auto max-w-6xl px-6 pt-12 md:pt-16">
         <SectionHeading
           index="06"
           label="Contact"
