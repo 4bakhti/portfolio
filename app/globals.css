@@ -54,7 +54,7 @@
    behind them. Radius is generous; edges come from light, not lines. */
 :root,
 .dark {
-  --background: oklch(0.148 0.014 270);
+  --background: oklch(0.152 0.03 165);
   --foreground: oklch(0.97 0.002 260);
   --card: oklch(1 0 0 / 5%);
   --card-foreground: oklch(0.97 0.002 260);
