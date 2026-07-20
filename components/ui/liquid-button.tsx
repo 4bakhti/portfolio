@@ -23,7 +23,11 @@ const liquidbuttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-transparent hover:scale-105 duration-300 transition text-primary",
+        // No hover:scale — scaling re-rasterizes the backdrop-filter refraction
+        // every frame (janky over the animated PulseBeams). Brightness is a
+        // cheap, geometry-stable hover instead.
+        default:
+          "bg-transparent text-primary transition-[filter,color] duration-300 hover:brightness-125 [transform:translateZ(0)]",
         destructive:
           "bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40",
         outline:
@@ -134,18 +138,20 @@ function GlassFilter() {
           {/* Blur the turbulence pattern slightly */}
           <feGaussianBlur in="turbulence" stdDeviation="2" result="blurredNoise" />
 
-          {/* Displace the source graphic with the noise */}
+          {/* Displace the source graphic with the noise.
+              scale trimmed 70 -> 48 to cut per-frame cost over the animated
+              beams while keeping a clear refraction. */}
           <feDisplacementMap
             in="SourceGraphic"
             in2="blurredNoise"
-            scale="70"
+            scale="48"
             xChannelSelector="R"
             yChannelSelector="B"
             result="displaced"
           />
 
-          {/* Apply overall blur on the final result */}
-          <feGaussianBlur in="displaced" stdDeviation="4" result="finalBlur" />
+          {/* Apply overall blur on the final result (trimmed 4 -> 2) */}
+          <feGaussianBlur in="displaced" stdDeviation="2" result="finalBlur" />
 
           {/* Output the result */}
           <feComposite in="finalBlur" in2="finalBlur" operator="over" />

@@ -38,12 +38,12 @@ export function SiteNav() {
         >
           ba<span className="text-primary">.</span>
         </Link>
-        <ul className="hidden md:flex items-center gap-1">
+        <ul className="hidden md:flex items-center gap-2">
           {links.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
-                className="inline-flex items-center px-3 py-3 text-sm text-muted-foreground hover:text-foreground transition-colors rounded-md"
+                className="inline-flex items-center rounded-full border border-border px-3.5 py-1.5 text-sm text-muted-foreground transition-colors hover:border-foreground/25 hover:bg-white/5 hover:text-foreground"
               >
                 {link.label}
               </a>
@@ -52,7 +52,7 @@ export function SiteNav() {
         </ul>
         <a
           href="#contact"
-          className="md:hidden inline-flex items-center px-3 py-3 text-sm text-muted-foreground hover:text-foreground transition-colors"
+          className="md:hidden inline-flex items-center rounded-full border border-border px-3.5 py-1.5 text-sm text-muted-foreground transition-colors hover:border-foreground/25 hover:bg-white/5 hover:text-foreground"
         >
           Contact
         </a>
